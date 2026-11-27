@@ -178,6 +178,11 @@ input:disabled, select:disabled { opacity: 0.45; }
 .aparencia select { width: auto; padding: 3px 6px; font-size: 0.8rem; }
 .zerar { border: 0; background: none; color: var(--tinta-2); font-size: 0.82rem; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
 .zerar:hover { color: var(--carimbo); }
+.topo-dir { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+#dlg-prob textarea { min-height: 140px; }
+#prob-passos { background: var(--acento-suave); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; }
+#prob-passos ol { margin: 6px 0 0; padding-left: 20px; }
+#prob-passos code { font-family: var(--dados); font-size: 0.82rem; }
 .zerar.armado { color: var(--folha); background: var(--carimbo); text-decoration: none; padding: 4px 10px; border-radius: 5px; font-weight: 600; }
 .pills { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .pills button { border: 1px solid var(--linha); background: var(--papel); color: var(--tinta-2); padding: 4px 12px; border-radius: 999px; font-weight: 500; font-size: 0.85rem; line-height: 1.3; }
@@ -266,7 +271,10 @@ h2 { font-weight: 700; }
       <p id="sub-indices">Correção monetária, juros de mora, contribuições, IRRF, custas e honorários.</p>
       <button type="button" class="zerar" id="bt-indices" style="align-self:flex-start">Buscar índices novos no Banco Central</button>
     </div>
-    <button type="button" class="btn discreto" id="bt-zerar" title="Apaga todos os dados das abas (pede confirmação)">Zerar cálculos</button>
+    <div class="topo-dir">
+      <button type="button" class="btn discreto" id="bt-zerar" title="Apaga todos os dados das abas (pede confirmação)">Zerar cálculos</button>
+      <button type="button" class="zerar" id="bt-problema" title="Envie um relato por e-mail, com os cálculos em anexo">Relatar problema</button>
+    </div>
   </header>
   <div class="barra-acoes">
     <div class="acoes" role="group" aria-label="Dados">
@@ -661,6 +669,7 @@ h2 { font-weight: 700; }
 
   <footer class="rodape">
     <span id="rodape-indices"></span>
+    <span><button type="button" class="zerar" id="bt-problema-rodape">Encontrou um problema? Relate aqui</button></span>
     <span>Cálculo estimativo para conferência, sujeito a validação. Correção pelas tabelas do TJSP (índice do mês M leva o valor de M para M+1); juros simples contados em dias (30/360).</span>
   </footer>
 </div>
@@ -733,6 +742,20 @@ h2 { font-weight: 700; }
     <span class="ajuda mudo">No formato do demonstrativo de pagamento do sistema de requisitórios. Os depósitos anteriores vêm de "Pagamentos já feitos"; o IRRF estornado, de "Estornos de IRRF". A última seção é o depósito na data do cálculo.</span>
   </div>
   <div class="pe"><button type="button" class="btn" id="inf-cancelar">Cancelar</button><button type="button" class="btn primario" id="inf-ok">Gerar informativo</button></div>
+</dialog>
+<dialog class="janela" id="dlg-prob" aria-labelledby="dlg-prob-tit">
+  <div class="cab"><h2 id="dlg-prob-tit">Relatar problema</h2><button type="button" class="x" id="prob-fechar" aria-label="Fechar">×</button></div>
+  <div class="conteudo">
+    <span class="ajuda mudo">Descreva o que aconteceu (valor esperado, valor obtido, critério em dúvida). A calculadora baixa os arquivos do cálculo atual e abre um e-mail já preenchido; anexe a ele os arquivos baixados e, se houver, o cálculo de comparação (contador, exequente, demonstrativo oficial).</span>
+    <div class="campos">
+      <div class="campo"><label for="prob-nome">Seu nome (opcional)</label><input id="prob-nome" type="text" autocomplete="name"></div>
+      <div class="campo"><label for="prob-email">E-mail para resposta (opcional)</label><input id="prob-email" type="email" autocomplete="email"></div>
+    </div>
+    <div class="campo"><label for="prob-desc">Descrição do problema</label><textarea id="prob-desc" placeholder="Ex.: a conta do contador dá R$ 137.514.238,24 e a calculadora R$ 137.558.871,12; ele parou os juros em 30/11/2021..."></textarea></div>
+    <div class="linha-opcao"><span>Anexar os cálculos desta página<span class="dica" tabindex="0" role="note" data-dica="Baixa o arquivo de cálculos salvos (.json, reaberto por Abrir cálculos) e o demonstrativo detalhado do cálculo atual, para você anexar ao e-mail.">i</span></span><div class="pills" id="prob-anexos" data-ops="sim=Sim;nao=Não"></div></div>
+    <div id="prob-passos" hidden></div>
+  </div>
+  <div class="pe"><button type="button" class="btn" id="prob-copiar" hidden>Copiar texto do e-mail</button><button type="button" class="btn" id="prob-cancelar">Cancelar</button><button type="button" class="btn primario" id="prob-ok">Preparar e-mail</button></div>
 </dialog>
 <div class="toast" id="toast" hidden role="status"></div>
 
@@ -5537,6 +5560,77 @@ window.Motor = { informativoPos, gerarInformativo, calcular, filtrarCredores, re
     } catch (err) { toast(`Não foi possível gerar o demonstrativo: ${err && err.message ? err.message : err}`); }
     finally { bt.disabled = false; bt.textContent = rot; }
   }
+  // ---------- Relatar problema: baixa os cálculos e abre um e-mail preenchido (anexos pelo usuário) ----------
+  const CONTATO = (() => { try { const b = ""; return b ? [...decodeURIComponent(escape(atob(b)))].reverse().join('') : ''; } catch (e) { return ''; } })();
+  const dlgProb = $('#dlg-prob');
+  montarPills($('#prob-anexos')); pintarPills($('#prob-anexos'), 'sim');
+  let probAnexos = 'sim';
+  $('#prob-anexos').addEventListener('escolha', (ev) => { probAnexos = ev.detail; });
+  let textoProb = '', linkProb = '';
+  const abrirMailto = (link) => { const a = document.createElement('a'); a.href = link; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); };
+  const fecharProb = () => { if (dlgProb.close) dlgProb.close(); else dlgProb.removeAttribute('open'); };
+  function abrirProb() {
+    $('#prob-passos').hidden = true; $('#prob-copiar').hidden = true; $('#prob-ok').textContent = 'Preparar e-mail'; linkProb = '';
+    if (dlgProb.showModal) dlgProb.showModal(); else dlgProb.setAttribute('open', '');
+    $('#prob-desc').focus();
+  }
+  $('#prob-desc').addEventListener('input', () => { linkProb = ''; $('#prob-ok').textContent = 'Preparar e-mail'; });
+  $('#bt-problema').addEventListener('click', abrirProb);
+  $('#bt-problema-rodape').addEventListener('click', abrirProb);
+  $('#prob-fechar').addEventListener('click', fecharProb);
+  $('#prob-cancelar').addEventListener('click', fecharProb);
+  async function baixarArquivo(blob, nome) {
+    if (downloads) { try { await downloads.save({ filename: nome, data: blob }); return true; } catch (err) { if (err && err.code === 'declined') return false; } }
+    baixarDireto(blob, nome); return true;
+  }
+  $('#prob-copiar').addEventListener('click', async () => { try { await navigator.clipboard.writeText(textoProb); toast('Texto copiado'); } catch (e) { toast('Não foi possível copiar; selecione o texto manualmente.'); } });
+  $('#prob-ok').addEventListener('click', async (ev) => {
+    if (linkProb && CONTATO) { abrirMailto(linkProb); return; }
+    const desc = $('#prob-desc').value.trim();
+    if (!desc) { toast('Descreva o problema.'); $('#prob-desc').focus(); return; }
+    const bt = ev.currentTarget; bt.disabled = true;
+    const anexos = [];
+    try {
+      if (probAnexos === 'sim') {
+        const c = arquivoCalculos();
+        if (await baixarArquivo(c.blob, c.nome)) anexos.push(c.nome);
+        const u = atual();
+        if (u && window.jspdf && window.jspdf.jsPDF) {
+          try {
+            const buf = M.gerarPdf(u.r, window.jspdf.jsPDF, { detalhado: true, geradoEm: new Date(), qrcode: window.qrcode || null, qrTexto: M.textoQR(u.r) });
+            const nome = `demonstrativo-detalhado-${NOME_ARQ[modoAtual()]}-${u.r.data_calculo}.pdf`;
+            if (await baixarArquivo(new Blob([buf], { type: 'application/pdf' }), nome)) anexos.push(nome);
+          } catch (e) { /* sem demonstrativo: o arquivo de cálculos basta */ }
+        }
+      }
+      const u = atual(), r = u && u.r;
+      const nome = $('#prob-nome').value.trim(), mail = $('#prob-email').value.trim();
+      const assunto = `CEFAP v${M.VERSAO} - problema: ${desc.replace(/\s+/g, ' ').slice(0, 60)}`;
+      textoProb = [
+        'Relato de problema na Calculadora de Débitos da Fazenda Pública (CEFAP)', '',
+        desc, '',
+        '---',
+        nome ? `Nome: ${nome}` : null, mail ? `E-mail para resposta: ${mail}` : null,
+        `Versão do motor: ${M.VERSAO}`, `Tipo de cálculo: ${NOME_ARQ[modoAtual()] || ''}`,
+        r ? `Tabela: ${r.tabela_nome || r.tabela || ''}` : null, r && r.data_calculo ? `Data do cálculo: ${dataBR(r.data_calculo)}` : null,
+        r && r.codigo ? `Código de verificação: ${r.codigo.codigo}` : 'Cálculo atual com erro ou incompleto',
+        `Navegador: ${navigator.userAgent}`, '',
+        anexos.length ? `Anexos (baixados pela calculadora): ${anexos.join(', ')}` : 'Sem anexos da calculadora.',
+        'Anexe também, se houver, o cálculo de comparação (contador, exequente ou demonstrativo oficial).'
+      ].filter((x) => x !== null).join('\n');
+      const link = `mailto:${CONTATO}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(textoProb)}`;
+      const passos = $('#prob-passos');
+      passos.innerHTML = `<strong>Falta pouco.</strong><ol>` +
+        (anexos.length ? `<li>Os arquivos ${anexos.map((a) => `<code>${esc(a)}</code>`).join(' e ')} foram baixados (pasta de downloads).</li>` : '') +
+        `<li>No e-mail que abriu, anexe ${anexos.length ? 'esses arquivos e ' : ''}o cálculo de comparação, se houver, e envie.</li>` +
+        `<li>Se o e-mail não abriu, use "Copiar texto do e-mail" e envie para <strong>${esc(CONTATO || '(endereço não configurado)')}</strong>.</li></ol>`;
+      passos.hidden = false; $('#prob-copiar').hidden = false; bt.textContent = 'Abrir e-mail de novo';
+      linkProb = link;
+      if (CONTATO) abrirMailto(link);
+      else toast('Endereço de contato não configurado: copie o texto do e-mail.');
+    } finally { bt.disabled = false; }
+  });
+
   // Informativo no formato do demonstrativo de pagamento do sistema de requisitórios
   const dlgInf = $('#dlg-inf');
   montarPills($('#inf-tipo')); pintarPills($('#inf-tipo'), 'simples');
@@ -5642,12 +5736,15 @@ window.Motor = { informativoPos, gerarInformativo, calcular, filtrarCredores, re
     for (const k of Object.keys(salvo)) out[k] = k in padrao ? mesclar(padrao[k], salvo[k]) : salvo[k];
     return out;
   }
-  async function salvarCalculos(bt) {
+  function arquivoCalculos() {
     const agora = new Date();
     const carimbo = `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}-${pad(agora.getHours())}h${pad(agora.getMinutes())}`;
     const nome = `calculos-cefap-${carimbo}.json`;
     const dados = { formato: FORMATO, versao_formato: 1, motor: M.VERSAO, salvo_em: agora.toISOString(), estado };
-    const blob = new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' });
+    return { nome, blob: new Blob([JSON.stringify(dados, null, 1)], { type: 'application/json' }) };
+  }
+  async function salvarCalculos(bt) {
+    const { nome, blob } = arquivoCalculos();
     bt.disabled = true;
     try {
       if (downloads) {

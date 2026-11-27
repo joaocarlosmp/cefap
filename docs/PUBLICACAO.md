@@ -23,6 +23,14 @@ digita sai do computador dele. Por isso, qualquer hospedagem de arquivos estáti
    As tabelas do TJSP (`dados/tjsp.json`) continuam a ser reextraídas à mão quando o tribunal publicar novos fatores
    (`python3 dados/extrair-tjsp.py`).
 
+## Relatar problema
+
+O botão **Relatar problema** (no alto, à direita, e no rodapé) baixa o arquivo de cálculos salvos e o demonstrativo
+detalhado do cálculo atual e abre um e-mail preenchido (descrição, versão, código de verificação, tabela, data). O
+usuário anexa os arquivos baixados e, se houver, o cálculo de comparação. O destinatário fica em `web/config.json`
+(`contato_email`); a página o guarda codificado, para dificultar a coleta por robôs, mas ele continua público.
+Como o site é estático, não há envio automático de anexos: um e-mail (mailto) não aceita arquivos.
+
 ## Cuidados
 
 - **Índices**: sem a atualização mensal, a página não calcula datas posteriores ao último mês da base (ela avisa).

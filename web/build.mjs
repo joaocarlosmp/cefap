@@ -29,6 +29,9 @@ aplicarAjustesPGE(idx, JSON.parse(await readFile(path.join(RAIZ, 'dados/pge.json
 const indices = JSON.stringify(idx);
 
 const tpl = await readFile(path.join(RAIZ, 'web/template.html'), 'utf8');
-const html = tpl.replace('/*__DADOS__*/', () => indices).replace('/*__MOTOR__*/', () => motor);
+// Contato para "Relatar problema" (web/config.json); guardado invertido e em base64 para dificultar a coleta automática
+const cfg = JSON.parse(await readFile(path.join(RAIZ, 'web', 'config.json'), 'utf8').catch(() => '{}'));
+const contato = Buffer.from([...(cfg.contato_email || '')].reverse().join(''), 'utf8').toString('base64');
+const html = tpl.replace('/*__DADOS__*/', () => indices).replace('/*__MOTOR__*/', () => motor).replace('/*__CONTATO__*/', () => JSON.stringify(contato));
 await writeFile(path.join(RAIZ, 'web/calculadora.html'), html);
 console.log(`web/calculadora.html: ${(html.length / 1024).toFixed(0)} KB`);
