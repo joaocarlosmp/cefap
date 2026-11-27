@@ -5561,7 +5561,7 @@ window.Motor = { informativoPos, gerarInformativo, calcular, filtrarCredores, re
     finally { bt.disabled = false; bt.textContent = rot; }
   }
   // ---------- Relatar problema: baixa os cálculos e abre um e-mail preenchido (anexos pelo usuário) ----------
-  const CONTATO = (() => { try { const b = ""; return b ? [...decodeURIComponent(escape(atob(b)))].reverse().join('') : ''; } catch (e) { return ''; } })();
+  const CONTATO = (() => { try { const b = "bW9jLmxpYW1nQDJwbXNvbHJhY29hb2o="; return b ? [...decodeURIComponent(escape(atob(b)))].reverse().join('') : ''; } catch (e) { return ''; } })();
   const dlgProb = $('#dlg-prob');
   montarPills($('#prob-anexos')); pintarPills($('#prob-anexos'), 'sim');
   let probAnexos = 'sim';
