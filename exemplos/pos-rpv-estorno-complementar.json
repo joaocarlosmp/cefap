@@ -1,0 +1,25 @@
+{
+  "fase": "pos",
+  "identificacao": { "processo": "(exemplo)", "executado": "Fazenda Pública", "tipo": "RPV com depósito parcial, estorno de IRRF e depósito complementar" },
+  "credor_nome": "Credor de exemplo",
+  "requisitorio": "rpv",
+  "natureza": "geral",
+  "tabela": "pos-cnj303",
+  "data_base": "2006-02-28",
+  "apresentacao": "2019-01-17",
+  "transito_julgado": "2001-01-01",
+  "data_calculo": "2026-08-31",
+  "irrf": false,
+  "juros": [
+    { "de": "2006-03-01", "ate": "2009-06-29", "tipo": "fixo", "taxa": 6, "unidade": "aa" },
+    { "de": "2009-06-30", "ate": "2021-12-08", "tipo": "poupanca" },
+    { "de": "2021-12-09", "ate": "2025-07-31", "tipo": "fixo", "taxa": 0, "unidade": "am" },
+    { "de": "2025-08-01", "ate": null, "tipo": "fixo", "taxa": 2, "unidade": "aa" }
+  ],
+  "valores": [ { "tipo": "principal", "descricao": "Principal bruto", "valor": 9757.62 }, { "tipo": "juros", "descricao": "Juro moratório", "valor": 4538.79 } ],
+  "pagamentos": [
+    { "data": "2019-02-28", "rubrica": "Principal bruto", "valor": 14606.97, "descricao": "Depósito" },
+    { "data": "2019-02-28", "rubrica": "Juro moratório", "valor": 17728.63, "descricao": "Depósito" }
+  ],
+  "estornos_ir": [ { "data_retencao": "2019-02-28", "valor": 8022.93, "data_estorno": "2025-08-29" } ]
+}

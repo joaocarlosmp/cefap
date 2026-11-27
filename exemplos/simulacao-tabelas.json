@@ -1,0 +1,12 @@
+{
+  "fase": "simulacao",
+  "data_calculo": "2026-10-29",
+  "termo_inicial_juros": "2015-04-10",
+  "verbas": [ { "tipo": "principal", "descricao": "Diferenças salariais", "de": "2014-01", "ate": "2015-12", "valor": 500.00 } ],
+  "contribuicoes": { "spprev": { "ativo": true }, "assistencia": { "ativo": false } },
+  "cenarios": [
+    { "nome": "IPCA-E + Selic + EC 136", "tabela": "padrao-ec136", "juros": "padrao" },
+    { "nome": "Tabela EC 113 (TJSP)", "tabela": "tjsp-ec113", "juros": "padrao" },
+    { "nome": "IPCA-E, Selic só s/ principal", "tabela": "padrao-ec136", "juros": "padrao", "selic_base": "principal" }
+  ]
+}

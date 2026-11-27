@@ -1,0 +1,17 @@
+{
+  "fase": "pos",
+  "identificacao": { "processo": "0000000-00.2015.8.26.0053", "exequente": "Ana Lima e outros", "tipo": "RPV/OPV (exemplo)" },
+  "requisitorio": "rpv",
+  "natureza": "geral",
+  "tabela": "pos-cnj303",
+  "data_base": "2024-03-31",
+  "apresentacao": "2025-10-04",
+  "data_calculo": "2026-04-30",
+  "irrf": true,
+  "rra_meses": 24,
+  "credores": [
+    { "nome": "Ana Lima", "rra_meses": 36, "valores": [ { "tipo": "principal", "descricao": "Principal bruto", "valor": 9800.00 }, { "tipo": "juros", "descricao": "Juros moratórios", "valor": 2100.00 }, { "tipo": "spprev", "descricao": "SPPREV", "valor": 1078.00 } ] },
+    { "nome": "Bruno Souza", "valores": [ { "tipo": "principal", "descricao": "Principal bruto", "valor": 13200.00 }, { "tipo": "juros", "descricao": "Juros moratórios", "valor": 2900.00 }, { "tipo": "spprev", "descricao": "SPPREV", "valor": 1452.00 } ] },
+    { "nome": "Carla Mendes", "rra_meses": 12, "valores": [ { "tipo": "principal", "descricao": "Principal bruto", "valor": 3100.00 }, { "tipo": "juros", "descricao": "Juros moratórios", "valor": 650.00 } ] }
+  ]
+}

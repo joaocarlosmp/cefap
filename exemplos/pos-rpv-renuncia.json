@@ -1,0 +1,21 @@
+{
+  "fase": "pos",
+  "identificacao": { "processo": "(exemplo)", "tipo": "RPV com renúncia ao excedente" },
+  "requisitorio": "rpv",
+  "natureza": "geral",
+  "tabela": "pos-cnj303",
+  "data_base": "2019-06-30",
+  "apresentacao": "2026-07-01",
+  "data_calculo": "2026-08-31",
+  "transito_julgado": "2013-02-26",
+  "renuncia": { "data": "2026-04-09", "criterio": "apj" },
+  "irrf": false,
+  "juros": [ { "de": "2019-07-01", "ate": "2021-12-08", "tipo": "poupanca" }, { "de": "2021-12-09", "ate": null, "tipo": "fixo", "taxa": 0, "unidade": "am" } ],
+  "valores": [
+    { "tipo": "principal", "descricao": "Principal bruto", "valor": 20669.46 },
+    { "tipo": "juros", "descricao": "Juro moratório", "valor": 9982.07 },
+    { "tipo": "patronal", "descricao": "SPPREV patronal", "valor": 4463.90 },
+    { "tipo": "iamspe", "descricao": "Iamspe", "valor": 383.04 },
+    { "tipo": "spprev", "descricao": "SPPREV", "valor": 2231.95 }
+  ]
+}

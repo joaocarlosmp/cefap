@@ -1,0 +1,37 @@
+{
+  "fase": "pos",
+  "tabela": "pos-cnj303",
+  "requisitorio": "rpv",
+  "natureza": "geral",
+  "juros": "padrao",
+  "data_base": "2003-07-30",
+  "apresentacao": "2018-05-14",
+  "data_calculo": "2023-09-29",
+  "rra_meses": 1,
+  "valores": [
+    {
+      "tipo": "principal",
+      "descricao": "Principal bruto",
+      "valor": 3008.51
+    },
+    {
+      "tipo": "juros",
+      "descricao": "Juros moratórios",
+      "valor": 1749.44
+    },
+    {
+      "tipo": "spprev",
+      "descricao": "SPPREV-IPESP",
+      "valor": 240.68
+    },
+    {
+      "tipo": "patronal",
+      "descricao": "SPPREV Patronal-IPESP Patronal",
+      "valor": 240.68
+    }
+  ],
+  "opcoes": {
+    "selic_modo": "composta"
+  },
+  "irrf_base": "principal"
+}

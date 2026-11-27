@@ -1,0 +1,34 @@
+# Publica a calculadora no GitHub Pages (https://<usuário>.github.io/<repositório>/).
+# Roda quando a página muda, depois da atualização mensal dos índices e sob demanda.
+# Ativar uma vez em Settings → Pages → Source: "GitHub Actions".
+name: Publicar no GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths: ['web/calculadora.html']
+  workflow_run:
+    workflows: ['Atualizar índices']
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: mkdir -p _site && cp web/calculadora.html _site/index.html && touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,17 @@
+{
+  "fase": "pre",
+  "tabela": "padrao-ec136",
+  "juros": "padrao",
+  "selic_base": "total",
+  "data_calculo": "2026-10-29",
+  "termo_inicial_juros": "2020-03-16",
+  "verbas": [
+    { "tipo": "principal", "descricao": "Adicional por tempo de serviço", "de": "2019-01", "ate": "2020-12", "dia": "ultimo", "valor": 312.50, "valores": { "2020-01": 330.00 }, "fls": "45-52" },
+    { "tipo": "principal", "descricao": "Sexta-parte (diferença avulsa)", "vencimento": "2021-06-30", "valor": 1350.00, "fls": "60" }
+  ],
+  "contribuicoes": { "spprev": { "ativo": true }, "assistencia": { "ativo": true, "tipo": "iamspe" } },
+  "custas": [ { "descricao": "Custas iniciais", "data": "2020-02-10", "valor": 380.00, "fls": "30" } ],
+  "despesas": [ { "descricao": "Honorários periciais", "data": "2021-09-01", "valor": 2000.00, "fls": "210" } ],
+  "honorarios": [ { "criterio": "art85", "descricao": "Honorários sucumbenciais", "polo": "re", "data_sm": "2026-10-29",
+    "majoracoes": [ { "descricao": "TJSP", "pp": 1 }, { "descricao": "STJ", "pp": 1 } ] } ]
+}

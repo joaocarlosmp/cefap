@@ -1,0 +1,49 @@
+{
+  "fase": "complementacao",
+  "requisitorio": "precatorio",
+  "natureza": "geral",
+  "data_base": "2012-07-31",
+  "apresentacao": "2013-05-20",
+  "data_calculo": "2019-12-10",
+  "rra_meses": 36,
+  "valores": [
+    {
+      "tipo": "principal",
+      "descricao": "Principal",
+      "valor": 85000.0
+    },
+    {
+      "tipo": "juros",
+      "descricao": "Juros moratórios",
+      "valor": 21000.0
+    },
+    {
+      "tipo": "spprev",
+      "descricao": "SPPREV",
+      "valor": 9350.0
+    },
+    {
+      "tipo": "iamspe",
+      "descricao": "IAMSPE",
+      "valor": 1700.0
+    }
+  ],
+  "cenarios": [
+    {
+      "nome": "Cálculo pago (TR)",
+      "tabela": "pos-fazendas-tr",
+      "juros": "padrao"
+    },
+    {
+      "nome": "Cálculo devido (IPCA-E)",
+      "tabela": "pos-cnj303",
+      "juros": "padrao"
+    }
+  ],
+  "saldo": {
+    "ate": "2026-10-29"
+  },
+  "opcoes": {
+    "selic_modo": "composta"
+  }
+}

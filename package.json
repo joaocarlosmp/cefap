@@ -1,0 +1,16 @@
+{
+  "name": "calc-fazenda-sp",
+  "version": "0.9.1",
+  "description": "Calculadora de Débitos da Fazenda Pública (CEFAP): motor de cálculo pré e pós-requisitorial",
+  "type": "module",
+  "scripts": {
+    "test": "node --test testes/*.test.mjs",
+    "indices": "node dados/atualizar-indices.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "jspdf": "2.5.1",
+    "jspdf-autotable": "3.8.2",
+    "qrcode-generator": "1.4.4"
+  }
+}

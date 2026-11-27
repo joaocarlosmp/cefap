@@ -1,0 +1,10 @@
+{
+  "fase": "estorno",
+  "tabela": "est-ipcae",
+  "juros": "nenhum",
+  "data_calculo": "2026-10-29",
+  "itens": [
+    { "tipo": "irpf", "descricao": "IRPF retido no precatório", "base": 75000.00, "data_base": "2024-05-15", "rra_original": 1, "rra_correto": 48, "fls": "320" },
+    { "tipo": "contribuicao", "descricao": "SPPREV descontada a maior", "valor": 1250.00, "data_base": "2024-05-15", "fls": "321" }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "fase": "pos",
+  "tabela": "sp-pos",
+  "requisitorio": "precatorio",
+  "natureza": "geral",
+  "data_base": "2014-06-30",
+  "apresentacao": "2014-11-20",
+  "data_calculo": "2026-10-29",
+  "valores": [
+    {
+      "descricao": "Credor principal",
+      "principal": 100000.0,
+      "juros": 35000.0
+    },
+    {
+      "descricao": "Honorários sucumbenciais",
+      "principal": 13500.0,
+      "juros": 0
+    }
+  ],
+  "pagamentos": [
+    {
+      "data": "2022-08-15",
+      "valor": 50000.0,
+      "descricao": "Pagamento parcial (regime especial)"
+    }
+  ],
+  "juros": "padrao"
+}

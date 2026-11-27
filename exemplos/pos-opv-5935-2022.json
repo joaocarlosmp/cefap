@@ -1,0 +1,31 @@
+{
+  "fase": "pos",
+  "requisitorio": "rpv",
+  "natureza": "geral",
+  "tabela": "pos-cnj303",
+  "juros": "padrao",
+  "data_base": "2013-09-30",
+  "apresentacao": "2022-11-18",
+  "data_calculo": "2022-12-29",
+  "rra_meses": 74,
+  "valores": [
+    {
+      "tipo": "principal",
+      "descricao": "Principal bruto",
+      "valor": 3278.84
+    },
+    {
+      "tipo": "juros",
+      "descricao": "Juros moratórios",
+      "valor": 953.19
+    },
+    {
+      "tipo": "iamspe",
+      "descricao": "IAMSPE",
+      "valor": 60.19
+    }
+  ],
+  "opcoes": {
+    "selic_modo": "composta"
+  }
+}

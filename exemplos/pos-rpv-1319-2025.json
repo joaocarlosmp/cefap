@@ -1,0 +1,11 @@
+{
+  "fase": "pos",
+  "requisitorio": "rpv",
+  "natureza": "geral",
+  "tabela": "pos-cnj303",
+  "data_base": "2015-04-30",
+  "apresentacao": "2025-10-04",
+  "data_calculo": "2026-04-30",
+  "irrf": false,
+  "valores": [ { "tipo": "principal", "descricao": "Principal bruto", "valor": 5234.54, "incide_juros": false } ]
+}

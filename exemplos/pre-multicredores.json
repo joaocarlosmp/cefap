@@ -1,0 +1,20 @@
+{
+  "fase": "pre",
+  "identificacao": { "processo": "0000000-00.2021.8.26.0053", "exequente": "Ana Lima e outros", "executado": "Fazenda Pública", "vara": "Vara da Fazenda Pública (exemplo)", "tipo": "Cumprimento de sentença", "procurador": "(exemplo)" },
+  "tabela": "padrao-ec136",
+  "juros": "padrao",
+  "selic_base": "principal",
+  "data_calculo": "2026-10-29",
+  "termo_inicial_juros": "2021-05-10",
+  "contribuicoes": { "spprev": { "ativo": true, "base": "principal_juros" }, "assistencia": { "ativo": true, "tipo": "iamspe", "base": "principal_juros" } },
+  "credores": [
+    { "nome": "Ana Lima", "verbas": [ { "tipo": "principal", "descricao": "Gratificação", "de": "2019-01", "ate": "2021-12", "vencimento_mes": "seguinte", "dia": 1, "valor": 410.00,
+        "decimo": { "ativo": true }, "ferias": { "ativo": true, "mes": 1 } } ] },
+    { "nome": "Bruno Souza", "verbas": [ { "tipo": "principal", "descricao": "Gratificação", "de": "2019-01", "ate": "2021-12", "vencimento_mes": "seguinte", "dia": 1, "valor": 410.00,
+        "valores": { "2020-04": null, "2020-05": null }, "decimo": { "ativo": true } } ] },
+    { "nome": "Carla Mendes", "verbas": [ { "tipo": "principal", "descricao": "Gratificação", "de": "2020-03", "ate": "2021-12", "vencimento_mes": "seguinte", "dia": 1, "valor": 520.00,
+        "decimo": { "ativo": true } } ], "contribuicoes": { "spprev": { "ativo": true, "base": "principal_juros" } } }
+  ],
+  "custas": [ { "descricao": "Custas iniciais", "data": "2021-03-02", "valor": 450.00, "fls": "30" } ],
+  "honorarios": [ { "criterio": "art85", "descricao": "Honorários sucumbenciais", "polo": "re", "data_sm": "2026-10-29" } ]
+}
