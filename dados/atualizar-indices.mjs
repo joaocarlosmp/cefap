@@ -56,12 +56,16 @@ async function main() {
     series[nome] = s;
     console.log(`${nome.padEnd(11)} SGS ${cod}: ${Object.keys(s).length} meses, até ${Object.keys(s).at(-1)}`);
   }
-  // IPCA-E: prevalece a tabela do TJSP onde houver divergência
-  const corr = [];
+  // IPCA-E: prevalece a tabela do TJSP onde houver divergência; os meses que o TJSP já publicou e o SGS ainda não
+  // (o SGS atualiza o IPCA-E por trimestre) entram pela tabela do TJSP
+  const corr = [], novos = [];
   for (const [m, v] of Object.entries(tjsp.ipcae_tjsp)) {
-    if (series.ipcae[m] !== undefined && Math.abs(series.ipcae[m] - v) > 1e-9) { corr.push(`${m}: ${series.ipcae[m]} -> ${v}`); series.ipcae[m] = v; }
+    if (series.ipcae[m] === undefined) { novos.push(m); series.ipcae[m] = v; }
+    else if (Math.abs(series.ipcae[m] - v) > 1e-9) { corr.push(`${m}: ${series.ipcae[m]} -> ${v}`); series.ipcae[m] = v; }
   }
+  series.ipcae = Object.fromEntries(Object.entries(series.ipcae).sort(([x], [y]) => x.localeCompare(y)));
   if (corr.length) console.log('IPCA-E ajustado à tabela do TJSP:', corr.join('; '));
+  if (novos.length) console.log('IPCA-E completado pela tabela do TJSP:', novos.join(', '));
 
   // Selic-meta: pontos de mudança (para os juros diários da poupança)
   const meta = [];
